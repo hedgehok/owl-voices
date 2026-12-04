@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Удивительный мир сов — Ночные голоса</title>
-  <meta name="description" content="Интерактивный плакат: как устроена сова, восемь видов со всего света и короткая викторина.">
+  <meta name="description" content="Интерактивный стенд: как устроена сова, лаборатория ночной охоты, восемь видов и викторина.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#101410">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -52,20 +52,49 @@
 
     <section class="atlas-block" aria-labelledby="anatomy-title">
       <h2 id="anatomy-title">Как устроена</h2>
-      <p class="atlas-lead">Нажмите метку на рыбном филине. Карточка справа объясняет одну часть.</p>
+      <p class="atlas-lead">Точка на птице и вкладка под ней открывают одну и ту же карточку.</p>
       <div class="atlas-anatomy">
-        <div class="atlas-stage">
-          <img src="images/blakiston-hero.jpg" alt="Рыбный филин в полёте, крылья раскрыты">
-          <div class="atlas-pins">
-            <button class="atlas-pin" type="button" data-part="vision" style="--x: 46%; --y: 30%">Зрение</button>
-            <button class="atlas-pin" type="button" data-part="ears" style="--x: 62%; --y: 22%">Слух</button>
-            <button class="atlas-pin" type="button" data-part="flight" style="--x: 16%; --y: 42%">Перо</button>
-            <button class="atlas-pin" type="button" data-part="talons" style="--x: 50%; --y: 84%">Когти</button>
-            <button class="atlas-pin" type="button" data-part="size" style="--x: 84%; --y: 36%">Размер</button>
-            <button class="atlas-pin" type="button" data-part="camo" style="--x: 22%; --y: 74%">Окрас</button>
+        <div>
+          <div class="atlas-stage">
+            <img src="images/blakiston-hero.jpg" alt="Рыбный филин в полёте, крылья раскрыты">
+            <div class="atlas-pins">
+              <button class="atlas-pin" type="button" data-part="vision" style="--x: 50%; --y: 43%" aria-label="Зрение"><span></span></button>
+              <button class="atlas-pin" type="button" data-part="ears" style="--x: 58%; --y: 39%" aria-label="Слух"><span></span></button>
+              <button class="atlas-pin" type="button" data-part="flight" style="--x: 20%; --y: 48%" aria-label="Перо"><span></span></button>
+              <button class="atlas-pin" type="button" data-part="talons" style="--x: 50%; --y: 78%" aria-label="Когти"><span></span></button>
+              <button class="atlas-pin" type="button" data-part="size" style="--x: 88%; --y: 40%" aria-label="Размер"><span></span></button>
+              <button class="atlas-pin" type="button" data-part="camo" style="--x: 44%; --y: 58%" aria-label="Окрас"><span></span></button>
+            </div>
+          </div>
+          <div class="atlas-tabs" role="tablist" aria-label="Части совы">
+            <button class="atlas-tab" type="button" data-part="vision" aria-pressed="true">Зрение</button>
+            <button class="atlas-tab" type="button" data-part="ears" aria-pressed="false">Слух</button>
+            <button class="atlas-tab" type="button" data-part="flight" aria-pressed="false">Перо</button>
+            <button class="atlas-tab" type="button" data-part="talons" aria-pressed="false">Когти</button>
+            <button class="atlas-tab" type="button" data-part="size" aria-pressed="false">Размер</button>
+            <button class="atlas-tab" type="button" data-part="camo" aria-pressed="false">Окрас</button>
           </div>
         </div>
         <article class="atlas-detail" id="atlas-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="atlas-block" aria-labelledby="lab-title">
+      <h2 id="lab-title">Интерактивная лаборатория ночного охотника</h2>
+      <p class="atlas-lead">Два стенда. Оба рисуют схему, а не измерение в лесу.</p>
+      <div class="atlas-lab">
+        <article>
+          <h3>Слух и зрение под снегом</h3>
+          <p>Ведите полёвку. Волны идут к левому уху ниже и к правому выше, поэтому доходят не вместе. В узком секторе перед лицом вспыхивает бинокулярный захват.</p>
+          <canvas id="atlas-hunt" class="atlas-hunt" tabindex="0" aria-label="Схема охоты: ведите полёвку под снегом. Стрелки на клавиатуре тоже двигают её."></canvas>
+          <p class="atlas-note" id="atlas-hunt-readout" aria-live="polite">Ведите полёвку по снегу.</p>
+        </article>
+        <article>
+          <h3>От коробочки сока до двух метров</h3>
+          <p>Одна шкала до 200 см. Золотая полоска — длина, зелёная — размах. Нажмите силуэт или ориентир.</p>
+          <div id="atlas-ruler"></div>
+          <p class="atlas-note" id="atlas-ruler-note"></p>
+        </article>
       </div>
     </section>
 
@@ -73,26 +102,26 @@
       <h2 id="catalog-title">Восемь видов</h2>
       <div class="atlas-filters">
         <div class="filters" role="group" aria-label="Размер">
-          <button class="filter is-on" type="button" data-filter="size" data-value="all" aria-pressed="true">Любой размер</button>
-          <button class="filter" type="button" data-filter="size" data-value="small" aria-pressed="false">Маленькие</button>
-          <button class="filter" type="button" data-filter="size" data-value="medium" aria-pressed="false">Средние</button>
-          <button class="filter" type="button" data-filter="size" data-value="large" aria-pressed="false">Крупные</button>
+          <button class="filter is-on" type="button" data-filter="size" data-value="all" data-label="Любой размер" aria-pressed="true">Любой размер</button>
+          <button class="filter" type="button" data-filter="size" data-value="small" data-label="Маленькие" aria-pressed="false">Маленькие</button>
+          <button class="filter" type="button" data-filter="size" data-value="medium" data-label="Средние" aria-pressed="false">Средние</button>
+          <button class="filter" type="button" data-filter="size" data-value="large" data-label="Крупные" aria-pressed="false">Крупные</button>
         </div>
         <div class="filters" role="group" aria-label="Среда">
-          <button class="filter is-on" type="button" data-filter="place" data-value="all" aria-pressed="true">Любая среда</button>
-          <button class="filter" type="button" data-filter="place" data-value="field" aria-pressed="false">Поля</button>
-          <button class="filter" type="button" data-filter="place" data-value="burrow" aria-pressed="false">Норы</button>
-          <button class="filter" type="button" data-filter="place" data-value="desert" aria-pressed="false">Пустыня</button>
-          <button class="filter" type="button" data-filter="place" data-value="taiga" aria-pressed="false">Тайга</button>
-          <button class="filter" type="button" data-filter="place" data-value="arctic" aria-pressed="false">Арктика</button>
-          <button class="filter" type="button" data-filter="place" data-value="asia" aria-pressed="false">Азия</button>
-          <button class="filter" type="button" data-filter="place" data-value="river" aria-pressed="false">Реки</button>
-          <button class="filter" type="button" data-filter="place" data-value="tropics" aria-pressed="false">Тропики</button>
+          <button class="filter is-on" type="button" data-filter="place" data-value="all" data-label="Любая среда" aria-pressed="true">Любая среда</button>
+          <button class="filter" type="button" data-filter="place" data-value="field" data-label="Поля" aria-pressed="false">Поля</button>
+          <button class="filter" type="button" data-filter="place" data-value="burrow" data-label="Норы" aria-pressed="false">Норы</button>
+          <button class="filter" type="button" data-filter="place" data-value="desert" data-label="Пустыня" aria-pressed="false">Пустыня</button>
+          <button class="filter" type="button" data-filter="place" data-value="taiga" data-label="Тайга" aria-pressed="false">Тайга</button>
+          <button class="filter" type="button" data-filter="place" data-value="arctic" data-label="Арктика" aria-pressed="false">Арктика</button>
+          <button class="filter" type="button" data-filter="place" data-value="asia" data-label="Азия" aria-pressed="false">Азия</button>
+          <button class="filter" type="button" data-filter="place" data-value="river" data-label="Реки" aria-pressed="false">Реки</button>
+          <button class="filter" type="button" data-filter="place" data-value="tropics" data-label="Тропики" aria-pressed="false">Тропики</button>
         </div>
         <div class="filters" role="group" aria-label="Время активности">
-          <button class="filter is-on" type="button" data-filter="when" data-value="all" aria-pressed="true">Любое время</button>
-          <button class="filter" type="button" data-filter="when" data-value="day" aria-pressed="false">День</button>
-          <button class="filter" type="button" data-filter="when" data-value="night" aria-pressed="false">Ночь</button>
+          <button class="filter is-on" type="button" data-filter="when" data-value="all" data-label="Любое время" aria-pressed="true">Любое время</button>
+          <button class="filter" type="button" data-filter="when" data-value="day" data-label="День" aria-pressed="false">День</button>
+          <button class="filter" type="button" data-filter="when" data-value="night" data-label="Ночь" aria-pressed="false">Ночь</button>
         </div>
       </div>
       <div class="atlas-cards" id="atlas-cards"></div>
