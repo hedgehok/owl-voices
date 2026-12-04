@@ -1,0 +1,145 @@
+.pellet {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+.pellet h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.pellet h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.pellet-block { margin-top: 42px; }
+.pellet-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.pellet-facts article,
+.pellet-loupe,
+.pellet-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 248, 236, 0.03);
+  padding: 16px;
+}
+.pellet-facts h3,
+.pellet-sub { font-size: 1.25rem; margin-top: 18px; }
+.pellet-facts p,
+.pellet-note,
+.pellet-place { margin: 8px 0 0; color: var(--muted); }
+.pellet-cases, .pellet-choices, .pellet-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.pellet-case, .pellet-choice, .pellet-find, .pellet-next {
+  font: inherit;
+  color: var(--text);
+  background: rgba(16, 20, 16, 0.82);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.pellet-case[aria-pressed="true"],
+.pellet-choice.is-right,
+.pellet-next {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: transparent;
+  font-weight: 600;
+}
+.pellet-choice.is-wrong { border-color: var(--warn); color: var(--warn); }
+.pellet-case.is-solved { box-shadow: inset 0 0 0 1px var(--moss); }
+.pellet-bench { margin-top: 14px; }
+.pellet-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.9 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background-color: #101410;
+  background-image:
+    linear-gradient(rgba(243, 232, 210, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 232, 210, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  touch-action: none;
+  user-select: none;
+}
+.pellet-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.pellet-stage img,
+.pellet-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pellet-stage img { object-fit: contain; }
+.pellet-stage canvas { cursor: crosshair; touch-action: none; }
+.pellet-tools progress {
+  flex: 1 1 200px;
+  display: block;
+  width: auto;
+  height: 10px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.pellet-tools .text-button { margin: 0; }
+.pellet-tools .pellet-note { flex-basis: 100%; margin: 0; }
+.pellet-find { border-radius: 14px; text-align: left; }
+.pellet-find small { display: block; color: var(--faint); font-size: 0.78rem; }
+.pellet-loupe { margin-top: 12px; }
+.pellet-loupe p { margin: 8px 0 0; color: var(--muted); }
+.pellet-loupe img {
+  display: block;
+  width: min(100%, 320px);
+  margin-top: 10px;
+  border-radius: 12px;
+  background: #101410;
+}
+.pellet-card { margin-top: 16px; }
+.pellet-card h3 { font-size: 1.7rem; }
+.pellet-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.pellet-split img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: var(--focus, center);
+  border-radius: 14px;
+  background: #101410;
+}
+.pellet-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.pellet-bar i {
+  display: block;
+  height: 8px;
+  width: var(--w);
+  border-radius: 999px;
+  background: var(--gold);
+}
+@media (max-width: 800px) {
+  .pellet { padding-left: 16px; padding-right: 16px; }
+  .pellet-facts,
+  .pellet-split { grid-template-columns: minmax(0, 1fr); }
+  .pellet-stage { aspect-ratio: 1.35 / 1; }
+}

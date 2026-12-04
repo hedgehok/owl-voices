@@ -160,7 +160,7 @@ function renderCatalog() {
         <p class="eyebrow">Полевой атлас · ${window.OWLS.length} видов</p>
         <h1>Голоса сов</h1>
         <p class="lede">Совы северной Евразии. Откройте вид — или включите голос прямо в списке и сравните, кто как говорит.</p>
-        <p class="lecture-link"><a href="l/">Лекции для зала</a><a class="atlas-entry" href="atlas/">Совиный атлас</a></p>
+        <p class="lecture-link"><a href="l/">Лекции для зала</a><a class="atlas-entry" href="atlas/">Совиный атлас</a><a href="pellet/">Погадка</a></p>
       </div>
       <button class="tour" type="button" data-tour aria-pressed="${touring}">${touring ? "Остановить экскурсию" : "Слушать подряд"}</button>
     </section>
