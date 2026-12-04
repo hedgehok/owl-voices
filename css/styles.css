@@ -142,6 +142,14 @@ h1, h2, h3 { line-height: 1.12; margin: 0; }
   color: var(--muted);
   font-size: 1.08rem;
 }
+.lecture-link {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+}
+.lecture-link a {
+  color: var(--gold-soft);
+  text-underline-offset: 3px;
+}
 .tour, .text-button, .play, .filter, .thumb, .hero-photo, .back {
   cursor: pointer;
 }
